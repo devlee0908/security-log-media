@@ -25,7 +25,7 @@ def setup_slide(page, s, meta):
     page.evaluate("([s,m]) => setup(s,m)", [s, meta])
     if s["type"] == "photocover":
         page.wait_for_function("document.querySelector('.pcover img').complete")
-    page.evaluate("document.fonts.ready")
+    page.evaluate("document.fonts.ready");page.evaluate("window.ICONS_READY")
 
 
 def render(spec_path, out):

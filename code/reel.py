@@ -9,7 +9,7 @@ def main(spec_path,out,start=0,end=None):
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1920})
         pg.goto(TEMPLATE);pg.evaluate("document.getElementById('slide').style.height='1920px'")
-        pg.evaluate("([s,m])=>setup(s,m)",[spec,{}]);pg.evaluate("document.fonts.ready")
+        pg.evaluate("([s,m])=>setup(s,m)",[spec,{}]);pg.evaluate("document.fonts.ready");pg.evaluate("window.ICONS_READY")
         for f in range(n):
             pg.evaluate(f"render({f/FPS})");pg.screenshot(path=f"{tmp}/{f:05d}.jpg",type='jpeg',quality=92)
         b.close()
