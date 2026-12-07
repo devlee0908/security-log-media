@@ -1,0 +1,24 @@
+"""Design-repetition gate (STYLE.md 'v2 반복 금지'). Usage: python tools/reuse_check.py <posts/X.json | reels/D/reel.json>
+Fails (exit 1) when the new post: reuses an anim from any earlier post, repeats an archetype inside itself,
+uses an anim with no archetype in tools/archetypes.json, or uses an archetype that already appeared in each of the last 3 posts."""
+import json,glob,re,sys,collections
+ALLOW={'weekcase'}  # brand frame approved by the user (WEEKLY)
+arch=json.load(open('tools/archetypes.json'))
+def anims(f):
+    d=json.load(open(f));sl=d.get('slides') or d['data']['scenes'];return [s['anim'] for s in sl if s.get('anim')]
+def date(f):return re.search(r'2026-\d\d-\d\d',f).group()
+target=sys.argv[1];td=date(target)
+hist=sorted([f for f in glob.glob('posts/2026-*.json')+glob.glob('reels/2026-*/reel.json') if date(f)<=td and f!=target],key=date)
+used=collections.defaultdict(list)
+for f in hist:
+    for a in anims(f):used[a].append(date(f))
+new=anims(target);errs=[]
+for a in new:
+    if a not in arch:errs.append(f'{a}: archetype 미등록 -> tools/archetypes.json 에 추가')
+    if a in used and a not in ALLOW:errs.append(f'{a}: 이전 게시물에서 사용함 {used[a][-3:]} -> 새 장면으로')
+c=collections.Counter(arch.get(a) for a in new if a not in ALLOW)
+errs+=[f'archetype "{k}" 이 게시물 안에서 {v}회 -> 1회만' for k,v in c.items() if k and v>1]
+last3=[set(arch.get(a) for a in anims(f)) for f in hist[-3:]]
+for k in c:
+    if k and len(last3)==3 and all(k in s for s in last3):errs.append(f'archetype "{k}" 최근 3개 게시물 연속 사용 -> 다른 형식으로')
+print('\n'.join(errs) if errs else 'OK: 반복 없음');sys.exit(1 if errs else 0)
