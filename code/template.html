@@ -2249,6 +2249,20 @@ const ANIM={
    if(q>0){g.globalAlpha=q;const y=150+i*180;g.strokeStyle=hx(ACC,.4);g.lineWidth=2;g.beginPath();g.moveTo(cx+r*0.7,cy-r*0.7+i*30);g.lineTo(640,y-10);g.stroke();txt(g,'0'+(i+1),660,y-36,24,ACC,700,FONT,'left');txt(g,l[0],660,y+8,36,'#F2F4F7',800,FONT,'left',360);txt(g,l[1],660,y+50,24,'#8D97A6',600,FONT,'left',360);g.globalAlpha=1}});
   txt(g,'🛡️',cx,cy+40,96,ACC,600);
  },
+ menuboard(g,t,d,h){ // dark: editorial menu of what the account delivers; each row = color dot, label, promise, example
+  bgPro(g,h);txt(g,d.head,96,104,28,'#8D97A6',700,FONT,'left',888);d.r.forEach((r,i)=>{const y=150+i*138,q=ease(clamp((t-0.2-i*0.35)/0.35));if(q<=0)return;g.globalAlpha=q;g.fillStyle='rgba(255,255,255,.07)';g.fillRect(96,y,888,1);
+   g.fillStyle=r[0];g.beginPath();g.arc(116,y+66,10,0,7);g.fill();txt(g,r[1],148,y+76,28,r[0],800,FONT,'left',160);txt(g,r[2],316,y+60,32,'#F2F4F7',700,FONT,'left',668);txt(g,r[3],316,y+102,24,'#8D97A6',600,FONT,'left',668);g.globalAlpha=1});
+ },
+ dmflow(g,t,d,h){ // light: comment with keyword -> arrow -> DM bubble with checklist thumbnail
+  lightBg(g,h);withShadow(g,'',20,6,()=>{g.fillStyle='#fff';rr(g,96,120,520,120,60);g.fill()});g.fillStyle='#E3DFD8';g.beginPath();g.arc(160,180,32,0,7);g.fill();txt(g,'👩',160,194,32,'#8A8F98',600);
+  const n=Math.floor(clamp((t-0.3)/0.6)*d.kw.length);txt(g,d.kw.slice(0,n),216,194,40,'#0F1419',800,FONT,'left',360);txt(g,d.c1,96,290,24,'#8A8F98',600,FONT,'left',520);
+  if(t>1.1){const q=ease(clamp((t-1.1)/0.5));g.strokeStyle='#0F1419';g.lineWidth=3;g.setLineDash([8,8]);g.beginPath();g.moveTo(360,320);g.quadraticCurveTo(420,420,560*q+360*(1-q),470*q+320*(1-q));g.stroke();g.setLineDash([])}
+  if(t>1.6){const q=ease(clamp((t-1.6)/0.4));g.globalAlpha=q;g.fillStyle='#0F1419';rr(g,480,420,504,250,28);g.fill();txt(g,d.dm,516,476,24,'#8D97A6',700,FONT,'left',440);g.fillStyle='#F4F2EE';rr(g,516,500,120,140,10);g.fill();txt(g,'📋',576,590,48,'#0F1419',600);txt(g,d.f1,660,560,32,'#F2F4F7',800,FONT,'left',300);txt(g,d.f2,660,604,24,'#3DD68C',700,FONT,'left',300);g.globalAlpha=1}
+ },
+ urlstack(g,t,d,h){ // dark: stacked address bars of official lookup sites, each gets a check when 'visited'
+  bgPro(g,h);d.u.forEach((u,i)=>{const y=96+i*156,q=ease(clamp((t-0.2-i*0.45)/0.35));if(q<=0)return;g.globalAlpha=q;g.save();g.translate((1-q)*30,0);g.fillStyle='#1A212B';rr(g,96,y,888,124,62);g.fill();g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=2;rr(g,96,y,888,124,62);g.stroke();
+   txt(g,'🔒',152,y+74,28,'#8D97A6',600);txt(g,u[0],196,y+56,32,'#F2F4F7',700,FONT,'left',560);txt(g,u[1],196,y+96,24,'#8D97A6',600,FONT,'left',560);const on=t>0.9+i*0.45;g.fillStyle=on?hx(ACC,.16):'rgba(255,255,255,.04)';rr(g,780,y+30,172,64,32);g.fill();txt(g,on?'✓ '+u[2]:u[2],866,y+72,24,on?ACC:'#5A6575',700,FONT,'center',160);g.restore();g.globalAlpha=1});
+ },
  aiuse(g,t,d,h){ // dark: 3 employee desks send chat bubbles to outside AI clouds; company 'radar' blind
   bgPro(g,h);g.setLineDash([14,10]);g.strokeStyle='#3A4555';g.lineWidth=3;rr(g,60,90,420,560,30);g.stroke();g.setLineDash([]);txt(g,d.co,270,140,30,'#8D97A6',900,FONT,'center',380);
   d.who.forEach((w,i)=>{const y=210+i*150;panel(g,100,y,340,110,22,null);txt(g,w[0],160,y+72,50,'#fff',700);txt(g,w[1],210,y+50,28,'#F2F4F7',900,FONT,'left',220);txt(g,w[2],210,y+88,22,'#FF8A3D',900,FONT,'left',220)});
