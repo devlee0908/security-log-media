@@ -205,6 +205,7 @@
   - 원본: `profile/pfF.png`
   - 프로필 사진: `profile/profile_redpanda_1080.png`
 - `>_` 로고 형태는 이어 가지 않는다. 사용자가 전면 리브랜딩을 원한다.
+- SECURITY.LOG 로고 위에 레서판다 얼굴 배지(원형, 88px)를 넣는다. 표지·요약·팔로우 장 하단과 팔로우 카드 프로필 아이콘 모두 적용한다(템플릿의 LOGO()·PANDA).
 - 표지, 하이라이트, 릴스 마무리에 같은 레서판다를 반복해서 등장시킨다.
   - 생성 프롬프트에 "small fluffy red panda wearing a tiny navy backpack, 3D clay, matte toy texture"를 고정 문구로 넣는다.
   - 생성 후 얼굴과 무늬가 원본과 일치하는지 확인한다.
