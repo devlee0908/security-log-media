@@ -2331,6 +2331,23 @@ const ANIM={
   lightBg(g,h);d.n.forEach((n,i)=>{const t0=0.2+i*1.4,q=clamp((t-t0)/0.35);if(q<=0)return;const b=q<1?1.25-0.25*ease(q):1,x=[300,780][i],y=[330,390][i],rot=[-0.06,0.05][i];g.save();g.translate(x,y);g.rotate(rot);g.scale(b,b);
    withShadow(g,'',20,8,()=>{g.fillStyle=n[2];rr(g,-200,-200,400,400,8);g.fill()});g.fillStyle='rgba(0,0,0,.06)';g.fillRect(-60,-214,120,32);txt(g,'0'+(i+1),-160,-120,32,'rgba(15,20,25,.5)',800,FONT,'left');n[0].split('\n').forEach((l,k)=>txt(g,l,0,-20+k*72,56,'#0F1419',800,FONT,'center',360));txt(g,n[1],0,150,24,'#5A6575',600,FONT,'center',340);g.restore()});
  },
+ pwvspk(g,t,d,h){ // dark: two lanes; password text flies into a hook (stolen) vs passkey fingerprint gives the hook nothing
+  bgPro(g,h);[[96,'#E0303F',d.a],[560,ACC,d.b]].forEach(([x,col,lab],k)=>{g.fillStyle='#1A212B';rr(g,x,80,424,580,24);g.fill();g.fillStyle=col;rr(g,x,80,424,8,4);g.fill();txt(g,lab[0],x+212,150,36,'#F2F4F7',800,FONT,'center',380);txt(g,lab[1],x+212,196,24,'#8D97A6',600,FONT,'center',380);
+   const q=clamp((t-0.4-k*0.5)/1.4);if(k===0){g.fillStyle='#232B36';rr(g,x+40,260,344,80,14);g.fill();const n=Math.floor(clamp(q*2)*8);txt(g,'•'.repeat(n),x+64,312,36,'#F2F4F7',800,FONT,'left');
+     if(q>0.5){const u=ease(clamp((q-0.5)*2));g.globalAlpha=u;txt(g,'🎣',x+212,470,80,col,600);txt(g,lab[2],x+212,580,28,col,800,FONT,'center',360);g.globalAlpha=1}}
+    else{fingerprint(g,x+212,330,1.1,q,ACC);if(q>0.6){const u=ease(clamp((q-0.6)*2.5));g.globalAlpha=u;txt(g,lab[2],x+212,580,28,col,800,FONT,'center',360);g.globalAlpha=1}}});
+ },
+ pathchips(g,t,d,h){ // light: big breadcrumb chips light up in order with a tap dot, last chip becomes a primary button
+  lightBg(g,h);txt(g,d.url,96,120,28,'#8A8F98',700,FONT,'left',888);d.c.forEach((c,i)=>{const y=180+i*124,on=t>0.3+i*0.6,last=i===d.c.length-1;g.fillStyle=on?(last?'#0F1419':'#fff'):'#ECEAE5';rr(g,96+i*36,y,640,96,48);g.fill();
+   txt(g,c,96+i*36+48,y+60,32,on?(last?'#fff':'#0F1419'):'#A8A397',800,FONT,'left',560);if(on&&t<0.3+i*0.6+0.5){const u=(t-0.3-i*0.6)/0.5;g.globalAlpha=1-u;g.fillStyle='#E8603C';g.beginPath();g.arc(96+i*36+600,y+48,20+30*u,0,7);g.fill();g.globalAlpha=1}});
+  if(t>2.8){g.globalAlpha=ease((t-2.8)/0.4);txt(g,d.note,96,700,24,'#5A6575',600,FONT,'left',888);g.globalAlpha=1}
+ },
+ domaincheck(g,t,d,h){ // light: fake login page; passkey sheet slides up and reports no passkey for this site; hook crossed out
+  lightBg(g,h);withShadow(g,'',24,8,()=>{g.fillStyle='#fff';rr(g,140,60,800,620,24);g.fill()});g.fillStyle='#FDECEC';rr(g,180,96,720,60,30);g.fill();txt(g,'⚠️ '+d.url,540,136,26,'#B42318',700,FONT,'center',680);
+  txt(g,d.head,540,232,36,'#0F1419',800,FONT,'center',680);g.fillStyle='#F4F2EE';rr(g,220,272,640,72,14);g.fill();txt(g,d.f,250,318,26,'#A8A397',600,FONT,'left',600);
+  if(t>0.8){const q=ease(clamp((t-0.8)/0.4)),y=700-260*q;g.fillStyle='#0F1419';rr(g,180,y,720,250,24);g.fill();txt(g,d.s1,540,y+80,28,'#F2F4F7',800,FONT,'center',660);txt(g,d.s2,540,y+128,24,'#8D97A6',600,FONT,'center',660);
+   if(t>1.6){g.globalAlpha=ease(clamp((t-1.6)/0.3));g.fillStyle=hx(ACC,.16);rr(g,330,y+160,420,64,32);g.fill();txt(g,d.s3,540,y+202,26,ACC,800,FONT,'center',400);g.globalAlpha=1}}
+ },
  aiuse(g,t,d,h){ // dark: 3 employee desks send chat bubbles to outside AI clouds; company 'radar' blind
   bgPro(g,h);g.setLineDash([14,10]);g.strokeStyle='#3A4555';g.lineWidth=3;rr(g,60,90,420,560,30);g.stroke();g.setLineDash([]);txt(g,d.co,270,140,30,'#8D97A6',900,FONT,'center',380);
   d.who.forEach((w,i)=>{const y=210+i*150;panel(g,100,y,340,110,22,null);txt(g,w[0],160,y+72,50,'#fff',700);txt(g,w[1],210,y+50,28,'#F2F4F7',900,FONT,'left',220);txt(g,w[2],210,y+88,22,'#FF8A3D',900,FONT,'left',220)});
