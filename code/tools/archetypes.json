@@ -66,6 +66,7 @@
 "pathchips": "path-chips",
 "pathsteps": "steps",
 "paymap": "map",
+"pendingboard": "status-rows",
 "perrecord": "counter",
 "phpfix": "table",
 "pkgcenter": "appui",
