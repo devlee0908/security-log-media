@@ -21,4 +21,10 @@ errs+=[f'archetype "{k}" 이 게시물 안에서 {v}회 -> 1회만' for k,v in c
 last3=[set(arch.get(a) for a in anims(f)) for f in hist[-3:]]
 for k in c:
     if k and len(last3)==3 and all(k in s for s in last3):errs.append(f'archetype "{k}" 최근 3개 게시물 연속 사용 -> 다른 형식으로')
+# cover gate (12/22): bg / layout / mascot pose must differ from each of the last 3 covers ('none' mascot may repeat)
+CV=json.load(open('tools/covers.json'));cur=CV.get(td)
+if not cur:errs.append(f'표지 미등록 -> tools/covers.json 에 {td} 추가')
+else:
+    for k in sorted(x for x in CV if x<td)[-3:]:
+        errs+=[f'표지 {a} "{cur[a]}" 이 {k} 와 같음 -> 변경' for a in ('bg','layout','mascot') if cur[a]==CV[k][a]!='none']
 print('\n'.join(errs) if errs else 'OK: 반복 없음');sys.exit(1 if errs else 0)

@@ -2350,6 +2350,39 @@ const ANIM={
   if(stop){const u=ease(clamp((t-0.66)/0.3));g.fillStyle='#E0303F';rr(g,600-80*u,y-90,160*u,180,24);g.fill();if(u>0.7)txt(g,d.stop,600,y+14,36,'#fff',800,FONT,'center',150)}
   [[d.s1,1.3],[d.s2,1.9]].forEach(([l,t0],i)=>{if(t>t0){g.globalAlpha=ease(clamp((t-t0)/0.3));g.fillStyle=i?'#0F1419':'#fff';rr(g,96+i*456,560,432,110,24);g.fill();txt(g,l,96+i*456+216,628,32,i?'#fff':'#0F1419',800,FONT,'center',400);g.globalAlpha=1}});
  },
+ rankflood(g,t,d,h){ // dark: leaderboard whose real rows get pushed down as red entries drop into the top
+  bgPro(g,h);txt(g,d.head,96,104,34,'#F2F4F7',800,FONT,'left',620);txt(g,d.tag,984,104,24,'#8D97A6',600,FONT,'right',300);
+  const n=d.fake.length,q=d.fake.map((_,i)=>ease(clamp((t-0.6-i*0.45)/0.4))),push=q.reduce((a,b)=>a+b,0);
+  const row=(y,name,fake,a)=>{if(y>660||a<=0)return;g.globalAlpha=a*clamp((690-y)/60);g.fillStyle=fake?'#3A1A21':'#1A212B';rr(g,96,y,888,92,18);g.fill();if(fake){g.fillStyle='#FF4D5E';rr(g,96,y,10,92,5);g.fill()}
+   txt(g,name,210,y+58,32,'#F2F4F7',700,FONT,'left',500);txt(g,fake?'악성':'정상',950,y+58,26,fake?'#FF7A86':'#8D97A6',800,FONT,'right',120);g.globalAlpha=1};
+  d.real.forEach((r,i)=>row(144+(i+push)*106,r,0,1));d.fake.forEach((r,i)=>{let above=0;for(let j=i+1;j<n;j++)above+=q[j];row(144+above*106-(1-q[i])*50,r,1,q[i])});
+  for(let i=0;i<5;i++)txt(g,String(i+1),152,144+i*106+60,34,'#F2F4F7',800,FONT,'center');
+ },
+ sumjoin(g,t,d,h){ // light: two source blocks slide together and merge into one total bar
+  lightBg(g,h);const q=ease(clamp((t-1.2)/0.6)),n=ease(clamp((t-0.2)/0.9));[[0,d.a],[1,d.b]].forEach(([k,b])=>{const x=k?552+0*q:96;g.fillStyle='#fff';rr(g,x,90,432,290,28);g.fill();txt(g,b[0],x+216,160,30,'#0F1419',800,FONT,'center',380);txt(g,Math.round(b[1]*n).toLocaleString(),x+216,262,72,'#0F1419',800,FONT,'center',400);txt(g,b[2],x+216,326,26,'#5A6575',600,FONT,'center',380)});
+  g.fillStyle='#0F1419';g.beginPath();g.arc(540,235,38,0,7);g.fill();txt(g,'+',540,250,48,'#fff',800,FONT,'center');
+  if(q>0){g.globalAlpha=q;const w=888*q;g.fillStyle='#E0303F';rr(g,540-w/2,430,w,210,28);g.fill();if(q>.8){txt(g,d.k,540,498,28,'#FFE3E6',700,FONT,'center',800);txt(g,d.total,540,592,84,'#fff',800,FONT,'center',820)}g.globalAlpha=1}
+ },
+ agentrun(g,t,d,h){ // dark: skill manual page on left, highlighted instruction line leads into the agent executing it
+  bgPro(g,h);g.fillStyle='#F4F2EE';rr(g,96,80,888,300,24);g.fill();txt(g,d.file,136,138,28,'#5A6575',700,MONO,'left',500);d.l.forEach((l,i)=>{const y=200+i*66,hot=i===d.hot;if(hot){const w=808*ease(clamp((t-0.5)/0.6));g.fillStyle='#FFD0D5';rr(g,128,y-42,w+16,60,10);g.fill()}txt(g,l,144,y,30,hot?'#B42318':'#0F1419',hot?800:600,FONT,'left',790)});
+  const u=ease(clamp((t-1.2)/0.4));if(u>0){g.globalAlpha=u;g.strokeStyle='#8D97A6';g.lineWidth=5;g.beginPath();g.moveTo(540,392);g.lineTo(540,392+44*u);g.stroke();g.beginPath();g.moveTo(524,424);g.lineTo(540,442);g.lineTo(556,424);g.stroke();
+   g.fillStyle='#1A212B';rr(g,96,456,888,200,24);g.fill();txt(g,'🤖',176,574,72,ACC,600,FONT,'center');txt(g,d.who,250,530,28,'#8D97A6',700,FONT,'left',690);const c=d.cmd.slice(0,Math.floor(clamp((t-1.6)/1)*d.cmd.length));txt(g,c||' ',250,592,36,'#F2F4F7',800,MONO,'left',690);g.globalAlpha=1}
+ },
+ suitcase(g,t,d,h){ // light: stolen items drop one by one into an open bag
+  lightBg(g,h);d.it.forEach(([e,l],i)=>{const u=ease(clamp((t-0.3-i*0.35)/0.45));if(u<=0)return;const x=96+(i%2)*456,y=80+Math.floor(i/2)*190-(1-u)*60;g.globalAlpha=u;g.fillStyle='#fff';rr(g,x,y,432,160,24);g.fill();txt(g,e,x+76,y+100,60,'#E0303F',600,FONT,'center');txt(g,l,x+140,y+92,32,'#0F1419',800,FONT,'left',270);g.globalAlpha=1});
+  const v=ease(clamp((t-2)/0.4));if(v>0){g.globalAlpha=v;g.fillStyle='#0F1419';rr(g,96,480,888,170,24);g.fill();txt(g,d.k,540,548,28,'#A9B2BF',700,FONT,'center',800);txt(g,d.line,540,606,38,'#fff',800,FONT,'center',820);g.globalAlpha=1}
+ },
+ scangates(g,t,d,h){ // dark: three scanner gates in a row, the red package passes through all of them
+  bgPro(g,h);const q=clamp((t-0.4)/2.4),px=130+q*820;g.strokeStyle='#3A4555';g.lineWidth=6;g.beginPath();g.moveTo(96,330);g.lineTo(984,330);g.stroke();
+  d.s.forEach((n,i)=>{const x=310+i*230,on=px>x;g.fillStyle='#1A212B';rr(g,x-85,130,170,150,20);g.fill();txt(g,n,x,190,28,'#F2F4F7',800,FONT,'center',160);txt(g,on?'통과':'검사',x,244,28,on?ACC:'#8D97A6',800,FONT,'center',150);g.fillStyle=on?ACC:'#3A4555';rr(g,x-5,280,10,100,5);g.fill()});
+  g.fillStyle='#FF4D5E';rr(g,px-42,288,84,84,18);g.fill();txt(g,'🐞',px,350,50,'#fff',600,FONT,'center');
+  const v=ease(clamp((t-2.6)/0.4));if(v>0){g.globalAlpha=v;g.fillStyle='#F2F4F7';rr(g,96,450,888,190,24);g.fill();txt(g,d.big,540,530,44,'#0F1419',800,FONT,'center',820);txt(g,d.sub,540,592,28,'#5A6575',600,FONT,'center',820);g.globalAlpha=1}
+ },
+ fileprobe(g,t,d,h){ // light: folder window listing files; two suspicious files get ringed, action line below
+  lightBg(g,h);g.fillStyle='#fff';rr(g,96,70,888,390,24);g.fill();g.fillStyle='#E3DFD7';rr(g,96,70,888,74,24);g.fill();g.fillRect(96,110,888,34);txt(g,'🗂',146,120,36,'#0F1419',600,FONT,'center');txt(g,d.path,186,118,28,'#0F1419',700,MONO,'left',760);
+  d.f.forEach(([n,bad],i)=>{const y=206+i*68;txt(g,'📄',150,y+2,34,bad?'#E0303F':'#A8A397',600,FONT,'center');txt(g,n,190,y,30,bad?'#0F1419':'#77736A',bad?800:500,MONO,'left',560);if(bad){const u=ease(clamp((t-0.7-i*0.3)/0.4));if(u>0){g.globalAlpha=u;g.fillStyle='#E0303F';rr(g,820,y-36,130,50,25);g.fill();txt(g,'의심',885,y-1,26,'#fff',800,FONT,'center');g.globalAlpha=1}}});
+  d.a.forEach((l,i)=>{const u=ease(clamp((t-1.8-i*0.4)/0.4));if(u>0){g.globalAlpha=u;const x=96+i*304;g.fillStyle='#0F1419';rr(g,x,500,280,150,22);g.fill();txt(g,l[0],x+140,564,32,'#fff',800,FONT,'center',250);txt(g,l[1],x+140,612,24,'#A9B2BF',600,FONT,'center',250);g.globalAlpha=1}});
+ },
  pendingboard(g,t,d,h){ // light: 'still under investigation' rows with live dots, then a dark takeaway strip with briefcase
   lightBg(g,h);txt(g,d.head,96,110,36,'#0F1419',800,FONT,'left',888);d.items.forEach((it,i)=>{const y=160+i*140,u=ease(clamp((t-0.2-i*0.35)/0.4));if(u<=0)return;g.globalAlpha=u;const x=96+(1-u)*40;
    g.fillStyle='#fff';rr(g,x,y,888,116,20);g.fill();g.fillStyle='#FFF4E0';rr(g,x+28,y+34,150,48,24);g.fill();const dots='.'.repeat(1+Math.floor(t*3+i)%3);txt(g,'조사 중'+dots,x+50,y+68,24,'#B7791F',700,FONT,'left',130);

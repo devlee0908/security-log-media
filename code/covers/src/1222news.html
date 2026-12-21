@@ -1,0 +1,31 @@
+<!doctype html><body style="margin:0;background:#FFC21A"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoundedBoxGeometry as R} from 'a/geometries/RoundedBoxGeometry.js';import {RoomEnvironment} from 'a/environments/RoomEnvironment.js';
+const W=1080,H=1440,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);
+r.shadowMap.enabled=true;r.shadowMap.type=T.VSMShadowMap;
+const s=new T.Scene();s.background=new T.Color('#FFB81C');const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(30,W/H,.1,100);cam.position.set(2.4,3.6,17);cam.lookAt(0,-1.0,0);
+const m=(c,ro=.55,me=0)=>new T.MeshPhysicalMaterial({color:c,roughness:ro,metalness:me,clearcoat:ro<.4?.8:.15,envMapIntensity:.4});
+const add=(g,mat,x,y,z,p=s)=>{const o=new T.Mesh(g,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const fl=add(new T.PlaneGeometry(80,80),new T.ShadowMaterial({color:'#B45A00',opacity:.38}),0,-2.2,0);fl.rotation.x=-Math.PI/2;
+const l=new T.DirectionalLight('#fff',2.1);l.position.set(-5,10,7);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=7;l.shadow.blurSamples=20;Object.assign(l.shadow.camera,{left:-8,right:8,top:8,bottom:-8});l.shadow.bias=-.0005;s.add(l);
+// podium
+[[0,2.7,'#2F5BFF'],[-2.15,1.8,'#7C9BFF'],[2.15,1.3,'#7C9BFF']].forEach(([x,h,c])=>add(new R(2.05,h,2.05,6,.14),m(c),x,-2.2+h/2,0));
+// numerals as clay strokes
+const bar=(w,h,x,y,rz=0)=>{const o=add(new R(w,h,.14,4,.06),m('#FFFFFF'),x,y,1.08);o.rotation.z=rz};
+bar(.2,.95,0,-.75);bar(.36,.18,-.12,-.36,.6);
+// bomb
+const b=new T.Group();b.position.set(0,1.45,0);b.rotation.z=-.12;s.add(b);
+add(new T.SphereGeometry(.95,64,64),m('#23252E',.28),0,0,0,b);add(new T.CylinderGeometry(.3,.34,.3,40),m('#3A3D49',.35),.42,.88,0,b).rotation.z=-.44;
+const cu=new T.CatmullRomCurve3([[.5,1,0],[.72,1.4,0],[1.05,1.5,.1],[1.3,1.3,.15]].map(p=>new T.Vector3(...p)));add(new T.TubeGeometry(cu,40,.065,14),m('#F3E3C3',.8),0,0,0,b);
+const star=new T.Group();star.position.set(1.36,1.24,.15);b.add(star);
+for(let i=0;i<9;i++){const a=i/9*6.283,o=add(new T.ConeGeometry(.09,i%2?.34:.5,10),new T.MeshStandardMaterial({color:'#FF5A1F',emissive:'#FF3B00',emissiveIntensity:.9}),Math.cos(a)*.2,Math.sin(a)*.2,0,star);o.rotation.z=a-Math.PI/2}
+add(new T.SphereGeometry(.17,24,24),new T.MeshStandardMaterial({color:'#FFF1B0',emissive:'#FFD84A',emissiveIntensity:1}),0,0,.05,star);
+// smiley sticker eyes
+[-.3,.22].forEach(x=>{const e=add(new T.SphereGeometry(.13,24,24),m('#fff',.3),x,.12,.88,b);e.scale.z=.4;const p=add(new T.SphereGeometry(.06,16,16),m('#111',.2),x+.02,.1,.95,b);p.scale.z=.4});
+const mo=add(new T.TorusGeometry(.2,.04,12,40,Math.PI),m('#fff',.4),-.04,-.18,.93,b);mo.rotation.z=Math.PI;
+// good skills: puzzle cubes
+const cube=(x,y,c,ry)=>{const g=new T.Group();g.position.set(x,y,0);g.rotation.y=ry;s.add(g);add(new R(1.05,1.05,1.05,6,.16),m(c),0,0,0,g);add(new T.SphereGeometry(.24,32,32),m(c),0,.58,0,g);add(new T.SphereGeometry(.24,32,32),m(c),.58,0,0,g)};
+cube(-2.15,.14,'#FF6F91',.35);cube(2.15,-.36,'#17C3A2',-.45);
+r.render(s,cam);document.title='ok';
+</script></body>
