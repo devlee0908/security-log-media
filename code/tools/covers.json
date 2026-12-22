@@ -18,5 +18,10 @@
   "bg": "yellow",
   "layout": "3d-podium-object",
   "mascot": "none"
+ },
+ "2026-12-23": {
+  "bg": "mint",
+  "layout": "3d-phone-door-open",
+  "mascot": "none"
  }
 }
