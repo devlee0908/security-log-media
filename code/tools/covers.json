@@ -23,5 +23,10 @@
   "bg": "mint",
   "layout": "3d-phone-door-open",
   "mascot": "none"
+ },
+ "2026-12-24": {
+  "bg": "violet",
+  "layout": "3d-bitten-card-digits-falling",
+  "mascot": "none"
  }
 }
