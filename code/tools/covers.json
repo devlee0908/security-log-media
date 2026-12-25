@@ -28,5 +28,10 @@
   "bg": "violet",
   "layout": "3d-bitten-card-digits-falling",
   "mascot": "none"
+ },
+ "2026-12-25": {
+  "bg": "red",
+  "layout": "3d-jack-in-the-box-phone",
+  "mascot": "none"
  }
 }

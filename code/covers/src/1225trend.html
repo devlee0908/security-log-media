@@ -1,0 +1,35 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoundedBoxGeometry as R} from 'a/geometries/RoundedBoxGeometry.js';import {RoomEnvironment} from 'a/environments/RoomEnvironment.js';
+const W=1080,H=1920,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);
+r.shadowMap.enabled=true;r.shadowMap.type=T.VSMShadowMap;
+const s=new T.Scene();s.background=new T.Color('#E5363F');const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(34,W/H,.1,100);cam.position.set(1.5,4.6,25);cam.lookAt(0,.75,0);
+const m=(c,ro=.5,me=0)=>new T.MeshPhysicalMaterial({color:c,roughness:ro,metalness:me,clearcoat:ro<.4?.8:.15,envMapIntensity:.45});
+const add=(g,mat,x,y,z,p=s)=>{const o=new T.Mesh(g,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const fl=add(new T.PlaneGeometry(90,90),new T.ShadowMaterial({color:'#5A0008',opacity:.4}),0,-2.2,0);fl.rotation.x=-Math.PI/2;
+const l=new T.DirectionalLight('#fff',2.1);l.position.set(-5,10,9);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=7;l.shadow.blurSamples=20;Object.assign(l.shadow.camera,{left:-9,right:9,top:9,bottom:-9});l.shadow.bias=-.0005;s.add(l);
+// gift box
+const B=new T.Group();B.position.set(0,-.7,0);B.rotation.y=-.35;s.add(B);
+add(new R(4.2,3,3.6,6,.16),m('#FFFFFF',.45),0,0,0,B);add(new R(.7,3.03,3.66,5,.06),m('#1E9E6A',.4),0,0,0,B);add(new R(4.26,3.03,.7,5,.06),m('#1E9E6A',.4),0,0,0,B);
+// lid tilted, thrown behind
+const L=new T.Group();L.position.set(-2.0,1.75,-1.7);L.rotation.set(-.5,-.3,.75);s.add(L);add(new R(4.6,.7,4,6,.16),m('#FFFFFF',.45),0,0,0,L);add(new R(.7,.73,4.06,5,.06),m('#1E9E6A',.4),0,0,0,L);
+[[-.55,.6],[.55,-.6]].forEach(([x,z])=>{const b=add(new T.TorusGeometry(.45,.17,16,40),m('#1E9E6A',.4),x,.75,0,L);b.rotation.z=z;b.scale.set(1.2,.8,1)});add(new T.SphereGeometry(.26,30,30),m('#1E9E6A',.4),0,.62,0,L);
+// inner dark
+add(new T.BoxGeometry(3.7,.06,3.1),new T.MeshStandardMaterial({color:'#1A0A10',envMapIntensity:0}),0,1.5,0,B);
+// spring + phone handset jack-in-the-box
+const pts=[];for(let i=0;i<=160;i++){const t=i/160;pts.push(new T.Vector3(Math.cos(t*Math.PI*9)*.62+t*.35,1.3+t*1.9,Math.sin(t*Math.PI*9)*.62))}
+add(new T.TubeGeometry(new T.CatmullRomCurve3(pts),300,.11,12),m('#FFC21A',.3,.3),0,0,0,B);
+const P=new T.Group();P.position.set(.5,4.55,.1);P.rotation.set(0,.35,-.32);B.add(P);
+add(new R(2.1,3.1,.5,7,.24),m('#23252E',.35),0,0,0,P);add(new R(1.82,2.8,.08,5,.04),m('#3AA0FF',.35),0,0,.25,P);
+[-.42,.42].forEach(x=>{const e=add(new T.SphereGeometry(.27,30,30),m('#fff',.3),x,.55,.3,P);e.scale.z=.45;const p=add(new T.SphereGeometry(.13,20,20),m('#111',.2),x+.06,.5,.42,P);p.scale.z=.4});
+// open mouth with teeth
+const mo=add(new T.SphereGeometry(.62,40,40),m('#7A0F1C',.5),0,-.45,.26,P);mo.scale.set(1,.72,.25);add(new R(.8,.2,.12,4,.05),m('#fff',.3),0,-.14,.4,P);const tg=add(new T.SphereGeometry(.3,24,24),m('#FF7A8A',.4),0,-.7,.36,P);tg.scale.set(1.1,.5,.4);
+// sound arcs
+[1,2,3].forEach(i=>{const a=add(new T.TorusGeometry(.45+i*.42,.09,14,50,1.3),m('#FFE9A8',.4),1.2,-.35,.2,P);a.rotation.z=-.65});
+// ornaments
+[['#FFC21A',-3.0,-1.55,2.2,.65],['#1E9E6A',3.2,-1.7,1.6,.5],['#FFFFFF',2.4,-1.85,2.9,.35]].forEach(([c,x,y,z,q])=>add(new T.SphereGeometry(q,40,40),m(c,.22,.2),x,y,z));
+// snow
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<34;i++)add(new T.SphereGeometry(.05+rnd()*.09,14,14),m('#fff',.6),-5+rnd()*10,-1+rnd()*9,-3+rnd()*4).castShadow=false;
+r.render(s,cam);document.title='ok';
+</script></body>
