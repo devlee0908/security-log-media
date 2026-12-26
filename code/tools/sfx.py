@@ -20,4 +20,4 @@ for c in json.load(open(f'{D}/sfx.json')):
 x=np.clip(x,-1,1)
 with wave.open(f'{D}/sfx.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
 subprocess.run(['ffmpeg','-y','-v','error','-i',f'{D}/voice.wav','-i',f'{D}/bgm.wav','-i',f'{D}/sfx.wav','-filter_complex',
- '[1]volume=0.55[b];[b][0]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][0][2]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5','-t',str(dur),'-c:a','aac','-b:a','192k',f'{D}/mix.m4a'],check=True)
+ '[1]volume=0.55[b];[b][0]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][0][2]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-2.5','-t',str(dur),'-c:a','aac','-b:a','192k',f'{D}/mix.m4a'],check=True)
