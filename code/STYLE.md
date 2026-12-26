@@ -297,3 +297,9 @@
 ## 표지 반복 금지 (12/22, 사용자 지적 "표지 분위기가 다 비슷하다")
 - 배경 색 · 구도 · 마스코트 포즈가 최근 3개 표지와 하나라도 같으면 안 됨. tools/covers.json 에 등록, reuse_check.py 가 검사.
 - Higgsfield 크레딧이 없으면 three.js 3D 장면(covers/src/)으로 주제별 오브젝트를 새로 만든다. 레서판다 누끼 하나를 돌려 쓰지 않는다.
+
+## 릴스 효과음 (12/27, Earshot 도입)
+- reels/D/sfx.json 에 장면 이벤트 시각과 소리를 적고 `python tools/sfx.py reels/D` 로 믹스(sfx 포함 mix.m4a) 생성 → reel.py.
+- 목소리보다 작게(gain 0.2~0.4), 도장·충격음 하나만 크게(0.6~0.75). 장면마다 1~2개, 같은 소리 반복은 줄인다.
+- 결과의 소리 id 를 확인해 엉뚱한 소리면 args 의 --sound 로 지정. 음량 -14 LUFS 확인.
+- 설치: python3 -m venv /home/claude/earshot/v && v/bin/pip install "git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05" (PyPI 동명 패키지는 다른 프로그램, 설치 금지)
