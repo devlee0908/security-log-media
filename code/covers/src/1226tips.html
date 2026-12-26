@@ -1,0 +1,31 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoundedBoxGeometry as R} from 'a/geometries/RoundedBoxGeometry.js';import {RoomEnvironment} from 'a/environments/RoomEnvironment.js';
+const W=1080,H=1920,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);
+r.shadowMap.enabled=true;r.shadowMap.type=T.VSMShadowMap;
+const s=new T.Scene();s.background=new T.Color('#4DB8FF');const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(34,W/H,.1,100);cam.position.set(-1.5,4.6,25);cam.lookAt(0,0,0);
+const m=(c,ro=.5,me=0)=>new T.MeshPhysicalMaterial({color:c,roughness:ro,metalness:me,clearcoat:ro<.4?.8:.15,envMapIntensity:.45,side:2});
+const add=(g,mat,x,y,z,p=s)=>{const o=new T.Mesh(g,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const fl=add(new T.PlaneGeometry(90,90),new T.ShadowMaterial({color:'#003C73',opacity:.4}),0,-2.4,0);fl.rotation.x=-Math.PI/2;
+const l=new T.DirectionalLight('#fff',2.1);l.position.set(-5,10,9);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=7;l.shadow.blurSamples=20;Object.assign(l.shadow.camera,{left:-9,right:9,top:9,bottom:-9});l.shadow.bias=-.0005;s.add(l);
+// bin
+const B=new T.Group();B.position.set(0,-.5,0);s.add(B);
+add(new T.CylinderGeometry(2.1,1.65,3.8,72,1,true),m('#FFD028',.4),0,0,0,B);add(new T.CylinderGeometry(1.65,1.65,.1,60),m('#FFD028',.4),0,-1.85,0,B);
+const rim=add(new T.TorusGeometry(2.1,.14,18,80),m('#FFB400',.35),0,1.9,0,B);rim.rotation.x=Math.PI/2;
+const ins=add(new T.CylinderGeometry(2.02,1.6,3.7,60,1,true),new T.MeshStandardMaterial({color:'#5A3D00',side:1,envMapIntensity:.1}),0,0,0,B);ins.castShadow=false;
+for(let i=0;i<7;i++){const a=-1.15+i*.385,x=Math.sin(a),z=Math.cos(a);const g=add(new R(.16,2.7,.16,4,.07),m('#FFB400',.4),x*1.92,-.05,z*1.92,B);g.rotation.order='YXZ';g.rotation.y=a;g.rotation.x=.118}
+// lid
+const L=new T.Group();L.position.set(2.75,2.35,-.6);L.rotation.set(.1,0,-1.0);s.add(L);add(new T.CylinderGeometry(2.0,2.2,.35,72),m('#FFD028',.4),0,0,0,L);const h=add(new T.TorusGeometry(.42,.12,14,40,Math.PI),m('#FFB400',.35),0,.18,0,L);
+// photos
+const img=await new Promise(o=>{const i=new Image();i.onload=()=>o(i);i.src='panda_head.png'});
+const tex=(k)=>{const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');
+ if(k===0){g.fillStyle='#FFC9AE';g.fillRect(0,0,512,512);const w=400,hh=w*img.height/img.width;g.drawImage(img,56,256-hh/2+20,w,hh)}
+ if(k===1){g.fillStyle='#8FD8FF';g.fillRect(0,0,512,512);g.fillStyle='#FFE27A';g.beginPath();g.arc(380,130,60,0,7);g.fill();g.fillStyle='#35B37E';g.beginPath();g.moveTo(0,512);g.lineTo(0,400);g.lineTo(170,210);g.lineTo(330,400);g.lineTo(410,310);g.lineTo(512,420);g.lineTo(512,512);g.fill()}
+ if(k===2){g.fillStyle='#7A5CFF';g.fillRect(0,0,512,512);g.fillStyle='#fff';g.beginPath();g.roundRect(80,150,352,220,28);g.fill();g.fillStyle='#FF8AB0';g.beginPath();g.arc(170,240,40,0,7);g.fill();g.beginPath();g.roundRect(115,295,110,50,24);g.fill();g.fillStyle='#CFC8F5';[200,245,290].forEach((y,i)=>{g.beginPath();g.roundRect(255,y,[140,110,130][i],22,11);g.fill()})}
+ if(k===3){g.fillStyle='#FF7A5C';g.fillRect(0,0,512,512);g.fillStyle='#fff';g.beginPath();g.moveTo(256,400);g.bezierCurveTo(60,270,130,110,256,210);g.bezierCurveTo(382,110,452,270,256,400);g.fill()}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const photo=(k,x,y,z,sc,rx,ry,rz)=>{const G=new T.Group();G.position.set(x,y,z);G.rotation.set(rx,ry,rz);G.scale.setScalar(sc);s.add(G);add(new R(2,2.4,.12,5,.05),m('#fff',.45),0,0,0,G);const f=new T.Mesh(new T.PlaneGeometry(1.68,1.68),new T.MeshStandardMaterial({map:tex(k),roughness:.5,envMapIntensity:.4}));f.position.set(0,.2,.065);G.add(f)};
+photo(1,-1.25,2.75,-.5,1.0,-.1,.15,.38);photo(2,1.15,2.5,-.4,.95,-.1,-.2,-.35);photo(0,-.1,3.2,.35,1.22,-.08,-.05,.05);photo(3,-2.9,.2,1.6,.8,-.2,.35,.55);photo(1,2.7,-1.75,2.3,.78,-1.15,0,-.4);
+r.render(s,cam);document.title='ok';
+</script></body>
