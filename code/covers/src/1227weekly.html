@@ -1,0 +1,26 @@
+<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import {RoundedBoxGeometry as R} from 'a/geometries/RoundedBoxGeometry.js';import {RoomEnvironment} from 'a/environments/RoomEnvironment.js';
+const W=1080,H=1440,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);document.body.append(r.domElement);
+r.shadowMap.enabled=true;r.shadowMap.type=T.VSMShadowMap;
+const s=new T.Scene();s.background=new T.Color('#FF86BD');const pm=new T.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(30,W/H,.1,100);cam.position.set(1.6,3.2,18);cam.lookAt(0,-1.15,0);
+const m=(c,ro=.5,me=0)=>new T.MeshPhysicalMaterial({color:c,roughness:ro,metalness:me,clearcoat:ro<.4?.8:.15,envMapIntensity:.45});
+const add=(g,mat,x,y,z,p=s)=>{const o=new T.Mesh(g,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const fl=add(new T.PlaneGeometry(90,90),new T.ShadowMaterial({color:'#8A0F4C',opacity:.4}),0,-2.5,0);fl.rotation.x=-Math.PI/2;
+const l=new T.DirectionalLight('#fff',2.1);l.position.set(-5,9,10);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=7;l.shadow.blurSamples=20;Object.assign(l.shadow.camera,{left:-8,right:8,top:9,bottom:-8});l.shadow.bias=-.0005;s.add(l);
+// passport
+const P=new T.Group();P.position.set(0,-.05,0);P.rotation.set(.05,-.22,.1);s.add(P);
+add(new R(2.5,3.4,.16,6,.07),m('#1F3FA8',.45),0,0,.16,P);add(new R(2.42,3.3,.2,4,.03),m('#FFF6E4',.7),.02,0,0,P);add(new R(2.5,3.4,.12,6,.05),m('#1F3FA8',.45),0,0,-.16,P);
+const gd=m('#FFD24A',.28,.45);const ring=(rx,ry,z=.25)=>{const t=add(new T.TorusGeometry(.62,.045,12,60),gd,0,.25,z,P);t.scale.set(rx,ry,1);return t};ring(1,1);ring(.45,1);ring(1,.4);add(new R(1.24,.08,.06,3,.02),gd,0,.25,.25,P);
+add(new R(1.5,.16,.06,4,.03),gd,0,1.2,.25,P);add(new R(1.1,.16,.06,4,.03),gd,0,-.85,.25,P);add(new R(.42,.26,.06,4,.05),gd,0,-1.25,.25,P);
+// claw
+const C=new T.Group();C.position.set(.06,2.35,0);C.scale.x=.9;s.add(C);const st=m('#E9EDF5',.22,.55),dk=m('#2B2F3C',.35);
+add(new T.CylinderGeometry(.09,.09,5,20),dk,0,3.2,0,C);add(new T.CylinderGeometry(.55,.75,.6,50),m('#FFC21A',.35),0,.75,0,C);add(new T.CylinderGeometry(.35,.35,.5,40),st,0,1.2,0,C);
+const arm=(a)=>{const c=new T.CatmullRomCurve3([[.45,.55,0],[1.5,.35,0],[1.95,-.55,0],[1.75,-1.45,0],[1.38,-1.75,0]].map(p=>new T.Vector3(...p)));const g=new T.Group();g.rotation.y=a;C.add(g);add(new T.TubeGeometry(c,60,.16,18),st,0,0,0,g);add(new T.SphereGeometry(.24,24,24),m('#FF5148',.3),1.38,-1.78,0,g);add(new T.SphereGeometry(.23,24,24),dk,1.5,.35,0,g)};
+arm(-.12);arm(Math.PI-.12);arm(Math.PI/2+.5);
+// floor items: files & cards waiting
+const card=(c,x,y,z,ry,rz,w=1.5,h=1,strip='#fff')=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.set(-1.25,0,ry);s.add(g);add(new R(w,h,.12,5,.05),m(c,.4),0,0,0,g);add(new R(w*.55,.12,.05,3,.02),m(strip,.5),-w*.12,-h*.2,.07,g);add(new R(w*.3,.12,.05,3,.02),m(strip,.5),-w*.24,h*.18,.07,g)};
+card('#FFFFFF',-2.55,-2.3,1.3,.35,0,1.4,1.8,'#8A93A8');card('#35D0A5',2.6,-2.3,1.2,-.3,0,1.8,1.15);card('#7A5CFF',1.1,-2.36,2.5,.2,0,1.6,1.05);card('#FFC21A',-1.0,-2.36,2.7,-.25,0,1.6,1.05,'#7A4B00');
+r.render(s,cam);document.title='ok';
+</script></body>

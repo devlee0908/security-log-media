@@ -38,5 +38,10 @@
   "bg": "sky-blue",
   "layout": "3d-trashcan-photos",
   "mascot": "in-photo"
+ },
+ "2026-12-27": {
+  "bg": "pink",
+  "layout": "3d-claw-grab-passport",
+  "mascot": "none"
  }
 }
