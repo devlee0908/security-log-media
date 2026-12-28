@@ -1,0 +1,53 @@
+[
+{
+"t": 0.03,
+"want": "soft glass jar tap",
+"gain": 0.35
+},
+{
+"t": 2.9,
+"want": "short soft whoosh swipe",
+"gain": 0.2
+},
+{
+"t": 3.65,
+"want": "soft rising swell one second",
+"gain": 0.16
+},
+{
+"t": 6.75,
+"want": "wooden snap crack",
+"gain": 0.4,
+"at": "peak"
+},
+{
+"t": 7.65,
+"want": "toggle switch off click",
+"gain": 0.45
+},
+{
+"t": 11.15,
+"want": "checkbox uncheck click",
+"gain": 0.45
+},
+{
+"t": 13.8,
+"want": "soft airy vanish",
+"gain": 0.22
+},
+{
+"t": 14.4,
+"want": "metal drawer close",
+"gain": 0.35
+},
+{
+"t": 14.85,
+"want": "soft warning blip",
+"gain": 0.28
+},
+{
+"t": 16.17,
+"want": "soft ui pop",
+"gain": 0.25
+}
+]

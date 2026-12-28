@@ -303,3 +303,7 @@
 - 목소리보다 작게(gain 0.2~0.4), 도장·충격음 하나만 크게(0.6~0.75). 장면마다 1~2개, 같은 소리 반복은 줄인다.
 - 결과의 소리 id 를 확인해 엉뚱한 소리면 args 의 --sound 로 지정. 음량 -14 LUFS 확인.
 - 설치: python3 -m venv /home/claude/earshot/v && v/bin/pip install "git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05" (PyPI 동명 패키지는 다른 프로그램, 설치 금지)
+
+## 배경음 반복 금지 (12/28, 사용자 지적 "배경음이 매번 같다")
+- tools/bgm.py 에 6가지 스타일(lofi·funk·tension·house·chip·marimba). `python tools/bgm.py <style> <dur> <twist> reels/D/bgm.wav [key]`, reel.json data.bgm 에 스타일 기록.
+- 최근 3개 릴스와 같은 스타일 금지(reuse_check 가 검사). 분위기에 맞춰 선택: 경고·사기=tension, 팁=funk·marimba, AI=house·chip, 차분한 설명=lofi. 11~12월의 옛 bgm.py 복사 금지.

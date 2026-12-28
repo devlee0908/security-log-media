@@ -43,5 +43,10 @@
   "bg": "pink",
   "layout": "3d-claw-grab-passport",
   "mascot": "none"
+ },
+ "2026-12-28": {
+  "bg": "orange",
+  "layout": "3d-robot-jar-of-chats",
+  "mascot": "none"
  }
 }

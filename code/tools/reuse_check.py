@@ -27,4 +27,9 @@ if not cur:errs.append(f'표지 미등록 -> tools/covers.json 에 {td} 추가')
 else:
     for k in sorted(x for x in CV if x<td)[-3:]:
         errs+=[f'표지 {a} "{cur[a]}" 이 {k} 와 같음 -> 변경' for a in ('bg','layout','mascot') if cur[a]==CV[k][a]!='none']
+# BGM gate (12/28): reel must name a tools/bgm.py style not used in the previous 3 reels
+if target.startswith('reels/'):
+    b=json.load(open(target))['data'].get('bgm');prev=[json.load(open(f))['data'].get('bgm','old') for f in hist if f.startswith('reels/')][-3:]
+    if not b:errs.append('bgm 스타일 미지정 -> data.bgm')
+    elif b in prev:errs.append(f'bgm "{b}" 최근 릴스 {prev} 에서 사용 -> 다른 스타일')
 print('\n'.join(errs) if errs else 'OK: 반복 없음');sys.exit(1 if errs else 0)
