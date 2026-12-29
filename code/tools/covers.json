@@ -48,5 +48,10 @@
   "bg": "orange",
   "layout": "3d-robot-jar-of-chats",
   "mascot": "none"
+ },
+ "2026-12-29": {
+  "bg": "lime",
+  "layout": "3d-monitor-puppets",
+  "mascot": "none"
  }
 }
