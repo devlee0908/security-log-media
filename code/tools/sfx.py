@@ -12,6 +12,9 @@ for c in json.load(open(f'{D}/sfx.json')):
         r=subprocess.run([E,'make',c['want'],'-o',f,*c.get('args',[])],capture_output=True,text=True)
         print(c['want'],'->',re.sub(r'\s+',' ',(r.stdout+r.stderr))[:230]);r.check_returncode()
     s=pcm(f);pk=np.abs(s).max();assert pk>1e-3,f'silent: {c["want"]}'
+    if c.get('len'):  # cut a long recording to one gesture with a soft fade
+        a0=int((np.abs(s).max(1)>pk*.1).argmax());s=s[a0:a0+int(c['len']*SR)].copy();z=min(len(s),int(.18*SR));s[-z:]*=np.linspace(1,0,z)[:,None]**1.5;pk=np.abs(s).max()
+    if c.get('rate'):s=np.stack([np.interp(np.arange(0,len(s)-1,c['rate']),np.arange(len(s)),s[:,q]) for q in (0,1)],1).astype(np.float32);pk=np.abs(s).max()
     s=s/pk*c.get('gain',.5);a=np.abs(s).max(1);lead=int(a.argmax()) if c.get('at')=='peak' else int((a>a.max()*.1).argmax())
     i=int(c['t']*SR)-lead
     if i<0:s,i=s[-i:],0
@@ -19,5 +22,9 @@ for c in json.load(open(f'{D}/sfx.json')):
     print(f"{c['t']:6.2f}s {len(s)/SR:.2f}s {c['want']}")
 x=np.clip(x,-1,1)
 with wave.open(f'{D}/sfx.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
-subprocess.run(['ffmpeg','-y','-v','error','-i',f'{D}/voice.wav','-i',f'{D}/bgm.wav','-i',f'{D}/sfx.wav','-filter_complex',
- f'[1]volume={BG}[b];[b][0]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][0][2]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-2.5,alimiter=limit=0.76:level=disabled','-t',str(dur),'-c:a','aac','-b:a','192k',f'{D}/mix.m4a'],check=True)
+# static mix: constant gains only. One-pass loudnorm and a hard sidechain pumped audibly between words (user, 2027-01-02).
+v,b=pcm(f'{D}/voice.wav'),pcm(f'{D}/bgm.wav');m=x.copy()
+for y,g in((v,1.0),(b,BG*.55)):n=min(len(y),len(m));m[:n]+=y[:n]*g
+subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'{D}/mix.wav'],input=m.astype('<f4').tobytes(),check=True)
+L=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',subprocess.run(['ffmpeg','-nostats','-i',f'{D}/mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
+subprocess.run(['ffmpeg','-y','-v','error','-i',f'{D}/mix.wav','-af',f'volume={-14.5-L}dB,alimiter=limit=0.8:attack=4:release=60:level=disabled','-t',str(dur),'-c:a','aac','-b:a','192k',f'{D}/mix.m4a'],check=True);os.remove(f'{D}/mix.wav');print('gain',round(-14.5-L,1))

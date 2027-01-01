@@ -1,153 +1,256 @@
 [
 {
 "t": 0.3,
-"want": "short soft whoosh swipe",
-"gain": 0.25
+"want": "whoosh/soft",
+"gain": 0.14,
+"args": [
+"--sound",
+"whoosh/soft"
+]
 },
 {
-"t": 1.0,
-"want": "cloth rustle short",
-"gain": 0.3
+"t": 1.5,
+"want": "paper/card",
+"gain": 0.22,
+"args": [
+"--sound",
+"paper/card"
+]
 },
 {
-"t": 1.62,
-"want": "paper folder slide",
-"gain": 0.4
+"t": 2.1,
+"want": "whoosh/soft",
+"gain": 0.1,
+"args": [
+"--sound",
+"whoosh/soft"
+]
 },
 {
-"t": 2.3,
-"want": "low ominous thud",
-"gain": 0.45
+"t": 3.18,
+"want": "paper/card",
+"gain": 0.16,
+"args": [
+"--sound",
+"paper/card"
+]
 },
 {
-"t": 3.25,
-"want": "paper card slide",
-"gain": 0.3
+"t": 3.46,
+"want": "paper/card",
+"gain": 0.13,
+"args": [
+"--sound",
+"paper/card"
+],
+"rate": 1.08
 },
 {
-"t": 3.55,
-"want": "paper card slide",
-"gain": 0.25
+"t": 3.74,
+"want": "paper/card",
+"gain": 0.15,
+"args": [
+"--sound",
+"paper/card"
+],
+"rate": 0.94
 },
 {
-"t": 3.85,
-"want": "paper card slide",
-"gain": 0.25
-},
-{
-"t": 4.4,
-"want": "heavy thud on wooden desk",
-"gain": 0.6
-},
-{
-"t": 4.55,
-"want": "notification alert ping",
-"gain": 0.25
-},
-{
-"t": 6.05,
-"want": "scanner beam sweep electronic",
-"gain": 0.35
-},
-{
-"t": 7.2,
-"want": "surprise pop cartoon",
-"gain": 0.35
-},
-{
-"t": 8.75,
-"want": "soft ui pop",
-"gain": 0.3
-},
-{
-"t": 9.35,
-"want": "paper flick quick",
-"gain": 0.25
-},
-{
-"t": 9.65,
-"want": "paper flick quick",
-"gain": 0.25
-},
-{
-"t": 9.95,
-"want": "paper flick quick",
-"gain": 0.25
-},
-{
-"t": 10.8,
-"want": "electric glitch zap",
-"gain": 0.5
-},
-{
-"t": 11.3,
-"want": "soft rising swell one second",
-"gain": 0.35
-},
-{
-"t": 11.95,
-"want": "short soft whoosh swipe",
-"gain": 0.35
-},
-{
-"t": 13.0,
-"want": "papers fluttering wind",
-"gain": 0.25
-},
-{
-"t": 14.79,
-"want": "single metal hit clang",
-"gain": 0.6,
+"t": 4.32,
+"want": "book/place",
+"gain": 0.42,
+"args": [
+"--sound",
+"book/place"
+],
 "at": "peak"
 },
 {
-"t": 15.19,
-"want": "single metal hit clang",
-"gain": 0.6,
+"t": 5.81,
+"want": "whoosh/soft",
+"gain": 0.12,
+"args": [
+"--sound",
+"whoosh/soft"
+]
+},
+{
+"t": 6.96,
+"want": "pop/soft",
+"gain": 0.18,
+"args": [
+"--sound",
+"pop/soft"
+]
+},
+{
+"t": 8.46,
+"want": "pop/soft",
+"gain": 0.18,
+"args": [
+"--sound",
+"pop/soft"
+]
+},
+{
+"t": 9.31,
+"want": "paper/card",
+"gain": 0.14,
+"args": [
+"--sound",
+"paper/card"
+]
+},
+{
+"t": 9.91,
+"want": "paper/card",
+"gain": 0.14,
+"args": [
+"--sound",
+"paper/card"
+],
+"rate": 1.08
+},
+{
+"t": 10.55,
+"want": "boom/short",
+"gain": 0.34,
+"args": [
+"--sound",
+"boom/short"
+],
 "at": "peak"
 },
 {
-"t": 15.59,
-"want": "single metal hit clang",
-"gain": 0.7,
+"t": 11.61,
+"want": "whoosh/soft",
+"gain": 0.16,
+"args": [
+"--sound",
+"whoosh/soft"
+]
+},
+{
+"t": 12.87,
+"want": "paper/page",
+"gain": 0.14,
+"args": [
+"--sound",
+"paper/page"
+]
+},
+{
+"t": 13.57,
+"want": "paper/page",
+"gain": 0.12,
+"args": [
+"--sound",
+"paper/page"
+],
+"rate": 1.07
+},
+{
+"t": 14.72,
+"want": "hit/wood",
+"gain": 0.4,
+"args": [
+"--sound",
+"hit/wood"
+],
 "at": "peak"
 },
 {
-"t": 17.6,
-"want": "a single key jingle",
-"gain": 0.4
+"t": 15.12,
+"want": "hit/wood",
+"gain": 0.4,
+"args": [
+"--sound",
+"hit/wood"
+],
+"at": "peak",
+"rate": 1.06
 },
 {
-"t": 18.22,
-"want": "bucket metal clang",
-"gain": 0.35,
+"t": 15.52,
+"want": "hit/wood",
+"gain": 0.46,
+"args": [
+"--sound",
+"hit/wood"
+],
+"at": "peak",
+"rate": 0.95
+},
+{
+"t": 17.5,
+"want": "keys/jingle",
+"gain": 0.16,
+"args": [
+"--sound",
+"keys/jingle"
+],
+"len": 0.5
+},
+{
+"t": 18.09,
+"want": "key/table",
+"gain": 0.26,
+"args": [
+"--sound",
+"key/table"
+],
+"at": "peak",
+"len": 0.45
+},
+{
+"t": 18.15,
+"want": "keys/jingle",
+"gain": 0.14,
+"args": [
+"--sound",
+"keys/jingle"
+],
+"len": 0.5,
+"rate": 1.06
+},
+{
+"t": 18.75,
+"want": "key/table",
+"gain": 0.26,
+"args": [
+"--sound",
+"key/table"
+],
+"at": "peak",
+"len": 0.45,
+"rate": 0.94
+},
+{
+"t": 20.1,
+"want": "whoosh/soft",
+"gain": 0.14,
+"args": [
+"--sound",
+"whoosh/soft"
+]
+},
+{
+"t": 20.62,
+"want": "door/slam",
+"gain": 0.5,
+"args": [
+"--sound",
+"door/slam"
+],
 "at": "peak"
 },
 {
-"t": 18.3,
-"want": "a single key jingle",
-"gain": 0.35
-},
-{
-"t": 18.88,
-"want": "bucket metal clang",
-"gain": 0.35,
-"at": "peak"
-},
-{
-"t": 18.95,
-"want": "success chime short",
-"gain": 0.25
-},
-{
-"t": 20.79,
-"want": "heavy metal door slam",
-"gain": 0.75,
-"at": "peak"
-},
-{
-"t": 21.45,
-"want": "soft ui pop",
-"gain": 0.25
+"t": 21.2,
+"want": "pop/soft",
+"gain": 0.14,
+"args": [
+"--sound",
+"pop/soft"
+]
 }
 ]

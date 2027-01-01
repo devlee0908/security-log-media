@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf8><style>body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">import * as X from './cast.js';const {stage,panda,add,T,mat}=X;const {r,s,cam}=stage(1080,1920,'#E8B896');document.body.append(r.domElement);cam.clearViewOffset();const f=add(new T.PlaneGeometry(40,40),mat('#E8B896',.9),0,0,0,s);f.rotation.x=-Math.PI/2;
+const P=panda(s);window.render=t=>{const a=[[.0,0],[.45,0],[1.57,0],[3.14,0],[-.5,1],[.2,2]][t];P.g.rotation.y=a[0];P.pose(1,a[1]===1?{shock:1,aL:[-2.6,.5],aR:[-2.6,.5]}:a[1]===2?{walk:1,aR:[-1.5,.2]}:{});cam.position.set(0,2.6,11.5);cam.lookAt(0,1.85,0);r.render(s,cam)};window.DUR=1;render(0);document.title='ok'</script>
