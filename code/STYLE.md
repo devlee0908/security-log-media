@@ -307,3 +307,9 @@
 ## 배경음 반복 금지 (12/28, 사용자 지적 "배경음이 매번 같다")
 - tools/bgm.py 에 6가지 스타일(lofi·funk·tension·house·chip·marimba). `python tools/bgm.py <style> <dur> <twist> reels/D/bgm.wav [key]`, reel.json data.bgm 에 스타일 기록.
 - 최근 3개 릴스와 같은 스타일 금지(reuse_check 가 검사). 분위기에 맞춰 선택: 경고·사기=tension, 팁=funk·marimba, AI=house·chip, 차분한 설명=lofi. 11~12월의 옛 bgm.py 복사 금지.
+
+## 3D 이야기 릴스 (2027-01-02, 사용자 요청 "릴스에 힘을 더")
+- 처음부터 끝까지 꽉 찬 3D. 검은 띠·평면 표·카드 장면 금지. reel3d/cast.js(레서판다·AI 로봇·두건 인물·폴더·봉투) + 날짜별 장면 html → `python reel3d/render3d.py <html> reels/D still|video`.
+- 레서판다가 매번 출연. 개념은 물건으로(숨은 지시=투시한 봉투, 취약점=벽 구멍, 권한=열쇠). 장면마다 사건 하나, 첫 반전 3초 안, 5~7장면 20~25초.
+- 자막 y1290~1470, 아래 380px 비움. 배경음 작게(reel.json data.bgm_gain .28), 물건 소리 중심.
+- 레퍼런스(bloom_gizmo)의 도둑 로봇 등 캐릭터는 따라 하지 않는다.

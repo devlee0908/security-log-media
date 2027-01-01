@@ -53,5 +53,10 @@
   "bg": "lime",
   "layout": "3d-monitor-puppets",
   "mascot": "none"
+ },
+ "2027-01-02": {
+  "bg": "teal",
+  "layout": "3d-robot-passing-folder-at-window",
+  "mascot": "none"
  }
 }

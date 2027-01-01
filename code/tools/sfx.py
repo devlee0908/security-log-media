@@ -3,7 +3,7 @@ sfx.json: [{"t":13.65,"want":"rubber stamp thud","gain":0.6,"at":"peak"|"start"(
 earshot is installed from https://github.com/Leonxlnx/earshot (NOT PyPI: same name, other project)."""
 import json,subprocess,sys,os,hashlib,re,numpy as np,wave
 E=os.environ.get('EARSHOT','/home/claude/earshot/v/bin/earshot');SR=48000
-D=sys.argv[1].rstrip('/');dur=json.load(open(f'{D}/reel.json'))['data']['dur'];os.makedirs(f'{D}/sfx',exist_ok=True)
+D=sys.argv[1].rstrip('/');RD=json.load(open(f'{D}/reel.json'))['data'];dur=RD['dur'];BG=RD.get('bgm_gain',.55);os.makedirs(f'{D}/sfx',exist_ok=True)
 def pcm(p):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
 x=np.zeros((int(dur*SR),2),np.float32)
 for c in json.load(open(f'{D}/sfx.json')):
@@ -20,4 +20,4 @@ for c in json.load(open(f'{D}/sfx.json')):
 x=np.clip(x,-1,1)
 with wave.open(f'{D}/sfx.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
 subprocess.run(['ffmpeg','-y','-v','error','-i',f'{D}/voice.wav','-i',f'{D}/bgm.wav','-i',f'{D}/sfx.wav','-filter_complex',
- '[1]volume=0.55[b];[b][0]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][0][2]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-2.5','-t',str(dur),'-c:a','aac','-b:a','192k',f'{D}/mix.m4a'],check=True)
+ f'[1]volume={BG}[b];[b][0]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[bd];[bd][0][2]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-2.5,alimiter=limit=0.76:level=disabled','-t',str(dur),'-c:a','aac','-b:a','192k',f'{D}/mix.m4a'],check=True)

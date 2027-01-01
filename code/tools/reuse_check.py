@@ -6,9 +6,9 @@ ALLOW={'weekcase'}  # brand frame approved by the user (WEEKLY)
 arch=json.load(open('tools/archetypes.json'))
 def anims(f):
     d=json.load(open(f));sl=d.get('slides') or d['data']['scenes'];return [s['anim'] for s in sl if s.get('anim')]
-def date(f):return re.search(r'2026-\d\d-\d\d',f).group()
+def date(f):return re.search(r'20\d\d-\d\d-\d\d',f).group()
 target=sys.argv[1];td=date(target)
-hist=sorted([f for f in glob.glob('posts/2026-*.json')+glob.glob('reels/2026-*/reel.json') if date(f)<=td and f!=target],key=date)
+hist=sorted([f for f in glob.glob('posts/20*.json')+glob.glob('reels/20*/reel.json') if date(f)<=td and f!=target],key=date)
 used=collections.defaultdict(list)
 for f in hist:
     for a in anims(f):used[a].append(date(f))
