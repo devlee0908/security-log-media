@@ -184,7 +184,7 @@
 {
 "t": 17.5,
 "want": "keys/jingle",
-"gain": 0.16,
+"gain": 0.11,
 "args": [
 "--sound",
 "keys/jingle"
@@ -194,7 +194,7 @@
 {
 "t": 18.09,
 "want": "key/table",
-"gain": 0.26,
+"gain": 0.2,
 "args": [
 "--sound",
 "key/table"
@@ -205,7 +205,7 @@
 {
 "t": 18.15,
 "want": "keys/jingle",
-"gain": 0.14,
+"gain": 0.11,
 "args": [
 "--sound",
 "keys/jingle"
@@ -216,7 +216,7 @@
 {
 "t": 18.75,
 "want": "key/table",
-"gain": 0.26,
+"gain": 0.2,
 "args": [
 "--sound",
 "key/table"
@@ -236,11 +236,11 @@
 },
 {
 "t": 20.62,
-"want": "door/slam",
-"gain": 0.5,
+"want": "door/close",
+"gain": 0.34,
 "args": [
 "--sound",
-"door/slam"
+"door/close"
 ],
 "at": "peak"
 },

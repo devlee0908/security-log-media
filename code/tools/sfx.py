@@ -23,6 +23,7 @@ for c in json.load(open(f'{D}/sfx.json')):
 x=np.clip(x,-1,1)
 with wave.open(f'{D}/sfx.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
 # static mix: constant gains only. One-pass loudnorm and a hard sidechain pumped audibly between words (user, 2027-01-02).
+x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{D}/sfx.wav','-af','lowpass=f=5500,lowpass=f=7500','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)  # soften sharp metallic transients
 v,b=pcm(f'{D}/voice.wav'),pcm(f'{D}/bgm.wav');m=x.copy()
 for y,g in((v,1.0),(b,BG*.55)):n=min(len(y),len(m));m[:n]+=y[:n]*g
 subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'{D}/mix.wav'],input=m.astype('<f4').tobytes(),check=True)

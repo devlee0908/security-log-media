@@ -68,7 +68,7 @@ export function robot(p){
  const arm=q=>{const a=grp(f,q*.95,1.92,.1);add(sph(.23),bl,0,0,0,a);add(new T.CapsuleGeometry(.15,.5,8,18),wh,0,-.42,0,a);add(sph(.25),dk,0,-.84,0,a);return a};
  const o={g,f,head,eyes,aL:arm(-1),aR:arm(1)},ca=new T.Color('#5DF0FF'),cb=new T.Color('#FF3B4E'),ea=new T.Color('#29D7F5'),eb=new T.Color('#FF1F35');
  o.pose=(t,q={})=>{f.position.y=.05*Math.sin(t*3.4);f.rotation.z=(q.lean||0)+.05*kick(t,q.jolt??99);head.rotation.set(q.nod||0,q.look||0,(q.tilt||0)+.16*kick(t,q.jolt??99));const e=q.evil||0;em.color.lerpColors(ca,cb,e);em.emissive.lerpColors(ea,eb,e);bm.emissiveIntensity=.2+e*(1.2+Math.sin(t*22));
-  const b=((t*.31+.4)%1)>.965?.1:1;eyes.forEach(x=>x.scale.y=b);lid.forEach((x,i)=>{x.visible=e>.05;x.position.y=mix(.62,.27,e);x.rotation.z=(i?1:-1)*.42*e});
+  const b=((t*.31+.4)%1)>.965?.1:1;eyes.forEach(x=>x.scale.y=b);lid.forEach((x,i)=>{x.visible=e>.05;x.position.y=mix(.42,.27,e);x.scale.y=Math.max(.01,e);x.rotation.z=(i?1:-1)*.42*e});
   const A=q.aL||[0,.15],B=q.aR||[0,.15];o.aL.rotation.set(A[0],0,-A[1]);o.aR.rotation.set(B[0],0,B[1])};
  return o}
 export function hood(p){ // the outsider: an original purple cloak blob with a glowing grin, gloved hands
